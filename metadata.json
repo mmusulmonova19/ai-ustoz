@@ -1,0 +1,6 @@
+{
+  "name": "AI Ustoz",
+  "description": "Talabalar uchun ma'ruza matni va PDF fayllarni konspekt, atamalar, flashcard va testga aylantiruvchi ta'lim veb-ilovasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
