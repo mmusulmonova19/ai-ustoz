@@ -4,7 +4,6 @@ import {
   ArrowRight,
   BookOpen,
   CheckSquare,
-  MessageSquare,
   RotateCw,
 } from 'lucide-react';
 import type { TopicMaterial } from '../types/study';
@@ -35,33 +34,35 @@ export function TopicView({
 
   if (!topic) {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl border border-[#E6E4DD] bg-white p-8 text-center">
+      <div className="mx-auto max-w-lg space-y-4 py-8 text-center">
         <BookOpen
-          className="mx-auto mb-4 h-8 w-8 text-[#585E5A]"
+          className="mx-auto h-8 w-8 text-[#585E5A]"
           strokeWidth={1.75}
           aria-hidden="true"
         />
-        <h1 className="text-xl font-bold text-[#1C1F1D]">
+        <h1 className="text-[26px] font-bold leading-[1.25] tracking-[-0.02em] text-[#1C1F1D]">
           Hali mavzu tanlanmagan
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-[#585E5A]">
+        <p className="text-[15px] leading-[1.6] text-[#585E5A]">
           Konspekt, atamalar va flashcardlarni ko'rish uchun ma'ruza yuklang yoki tayyor namuna mavzuni oching.
         </p>
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+        <div className="space-y-2 pt-2">
           <button
             type="button"
             onClick={onLoadSample}
-            className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#1B4D3E] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#143B2F]"
+            className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#1B4D3E] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[#143B2F]"
           >
             Namuna mavzu
           </button>
-          <button
-            type="button"
-            onClick={onGoHome}
-            className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#E6E4DD] bg-[#FAF9F6] px-5 py-3 text-sm font-semibold text-[#1C1F1D] transition-colors hover:bg-[#F3F2EE]"
-          >
-            Bosh sahifaga o'tish
-          </button>
+          <div>
+            <button
+              type="button"
+              onClick={onGoHome}
+              className="inline-flex min-h-[48px] items-center justify-center px-3 text-[15px] font-semibold text-[#1B4D3E] underline underline-offset-4 decoration-[#1B4D3E]/70 hover:text-[#143B2F]"
+            >
+              Bosh sahifaga o'tish
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -124,28 +125,30 @@ export function TopicView({
     .filter(Boolean);
 
   return (
-    <div className="space-y-8">
-      <header className="space-y-2 border-b border-[#E6E4DD] pb-6">
-        <p className="text-xs font-medium text-[#585E5A] tabular-nums">
+    <div className="space-y-6">
+      <header className="space-y-2 border-b border-[#E6E4DD] pb-4">
+        <p className="text-[13px] font-medium text-[#585E5A] tabular-nums">
           {topic.sourceLabel} · {topic.terms.length} ta atama · {topic.flashcards.length} ta flashcard
         </p>
-        <h1 className="max-w-3xl text-2xl font-bold tracking-tight text-[#1C1F1D] [text-wrap:balance] sm:text-3xl">
+        <h1 className="max-w-3xl text-[26px] font-bold leading-[1.25] tracking-[-0.02em] text-[#1C1F1D] [text-wrap:balance]">
           {topic.title}
         </h1>
       </header>
 
-      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
-        <div className="space-y-8 lg:col-span-7">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+        <div className="space-y-6 lg:col-span-7">
           <section className="space-y-4">
-            <h2 className="text-lg font-bold text-[#1C1F1D]">Qisqa konspekt</h2>
-            <div className="space-y-4 text-base leading-relaxed text-[#1C1F1D]">
+            <h2 className="text-lg font-bold tracking-[-0.01em] text-[#1C1F1D]">
+              Qisqa konspekt
+            </h2>
+            <div className="space-y-4 text-[15px] leading-[1.65] text-[#2C312E]">
               {paragraphs.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
             </div>
 
             {topic.keyPoints.length > 0 && (
-              <div className="mt-4 space-y-3 border-t border-[#E6E4DD] pt-4">
+              <div className="space-y-3 border-t border-[#E6E4DD] pt-4">
                 <h3 className="text-sm font-semibold text-[#585E5A]">
                   Asosiy xulosalar
                 </h3>
@@ -153,9 +156,9 @@ export function TopicView({
                   {topic.keyPoints.map((point, index) => (
                     <li
                       key={index}
-                      className="flex items-start gap-3 text-sm leading-relaxed text-[#1C1F1D]"
+                      className="flex items-start gap-3 text-[15px] leading-[1.55] text-[#2C312E]"
                     >
-                      <span className="mt-1 text-xs font-bold text-[#1B4D3E] tabular-nums">
+                      <span className="mt-0.5 text-[13px] font-bold text-[#1B4D3E] tabular-nums">
                         {String(index + 1).padStart(2, '0')}.
                       </span>
                       <span>{point}</span>
@@ -168,21 +171,21 @@ export function TopicView({
 
           <section className="space-y-4 border-t border-[#E6E4DD] pt-6">
             <div className="flex items-baseline justify-between">
-              <h2 className="text-lg font-bold text-[#1C1F1D]">
+              <h2 className="text-lg font-bold tracking-[-0.01em] text-[#1C1F1D]">
                 Asosiy atamalar
               </h2>
-              <span className="text-xs font-medium text-[#787E7A] tabular-nums">
+              <span className="text-[13px] font-medium text-[#585E5A] tabular-nums">
                 {topic.terms.length} ta
               </span>
             </div>
 
-            <dl className="divide-y divide-[#E6E4DD] rounded-2xl border border-[#E6E4DD] bg-white">
+            <dl className="divide-y divide-[#E6E4DD] border-t border-[#E6E4DD]">
               {topic.terms.map((item, idx) => (
-                <div key={idx} className="space-y-1 p-4 sm:p-5">
-                  <dt className="text-sm font-bold text-[#1C1F1D]">
+                <div key={idx} className="space-y-1 py-4">
+                  <dt className="text-[15px] font-bold text-[#1C1F1D]">
                     {item.term}
                   </dt>
-                  <dd className="text-sm leading-relaxed text-[#585E5A]">
+                  <dd className="text-[15px] leading-[1.55] text-[#585E5A]">
                     {item.definition}
                   </dd>
                 </div>
@@ -191,15 +194,15 @@ export function TopicView({
           </section>
         </div>
 
-        <aside className="space-y-6 lg:sticky lg:top-6 lg:col-span-5">
+        <aside className="space-y-6 border-t border-[#E6E4DD] pt-6 lg:sticky lg:top-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-6 lg:pt-0">
           {cards.length > 0 && activeCard && (
             <section className="space-y-4">
               <div className="flex items-center justify-between gap-2 border-b border-[#E6E4DD] pb-3">
                 <div>
-                  <h2 className="text-lg font-bold text-[#1C1F1D]">
+                  <h2 className="text-lg font-bold tracking-[-0.01em] text-[#1C1F1D]">
                     Flashcardlar
                   </h2>
-                  <p className="text-xs text-[#585E5A]">
+                  <p className="text-[13px] text-[#585E5A]">
                     Ochish uchun bosing, o'tkazish uchun suring
                   </p>
                 </div>
@@ -231,7 +234,7 @@ export function TopicView({
                       ? "Kartaning savol tomonini ko'rish"
                       : "Kartaning javob tomonini ko'rish"
                   }
-                  className={`flex min-h-[224px] w-full flex-col justify-between rounded-2xl border p-6 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E] ${
+                  className={`flex min-h-[216px] w-full flex-col justify-between rounded-2xl border p-6 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E] ${
                     isFlipped
                       ? 'border-[#C5D8D0] bg-[#EAF1EE]'
                       : 'border-[#E6E4DD] bg-white'
@@ -255,13 +258,13 @@ export function TopicView({
                 </button>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="flex items-center justify-between">
                 <button
                   type="button"
                   onClick={() => goToCard(safeIndex - 1)}
                   disabled={safeIndex === 0}
                   aria-label="Oldingi flashcard"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#E6E4DD] bg-white px-4 py-2 text-sm font-semibold text-[#1C1F1D] transition-colors hover:bg-[#F3F2EE] focus-visible:outline-2 focus-visible:outline-[#1B4D3E] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex min-h-[48px] items-center gap-2 px-2 text-sm font-semibold text-[#1B4D3E] underline underline-offset-4 decoration-[#1B4D3E]/70 transition-colors hover:text-[#143B2F] focus-visible:outline-2 focus-visible:outline-[#1B4D3E] disabled:cursor-not-allowed disabled:text-[#787E7A] disabled:no-underline disabled:opacity-50"
                 >
                   <ArrowLeft className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
                   <span>Oldingi</span>
@@ -271,7 +274,7 @@ export function TopicView({
                   onClick={() => goToCard(safeIndex + 1)}
                   disabled={safeIndex >= cards.length - 1}
                   aria-label="Keyingi flashcard"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#E6E4DD] bg-white px-4 py-2 text-sm font-semibold text-[#1C1F1D] transition-colors hover:bg-[#F3F2EE] focus-visible:outline-2 focus-visible:outline-[#1B4D3E] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex min-h-[48px] items-center gap-2 px-2 text-sm font-semibold text-[#1B4D3E] underline underline-offset-4 decoration-[#1B4D3E]/70 transition-colors hover:text-[#143B2F] focus-visible:outline-2 focus-visible:outline-[#1B4D3E] disabled:cursor-not-allowed disabled:text-[#787E7A] disabled:no-underline disabled:opacity-50"
                 >
                   <span>Keyingi</span>
                   <ArrowRight className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
@@ -280,7 +283,7 @@ export function TopicView({
             </section>
           )}
 
-          <div className="space-y-3">
+          <div className="space-y-2 border-t border-[#E6E4DD] pt-4">
             <button
               type="button"
               onClick={onStartTest}
@@ -289,14 +292,16 @@ export function TopicView({
               <CheckSquare className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
               <span>Testni boshlash</span>
             </button>
-            <button
-              type="button"
-              onClick={onOpenTutor}
-              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#E6E4DD] bg-white px-6 py-3 text-base font-semibold text-[#1C1F1D] transition-colors hover:bg-[#F3F2EE] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E]"
-            >
-              <MessageSquare className="h-5 w-5 text-[#1B4D3E]" strokeWidth={1.75} aria-hidden="true" />
-              <span>Ustozdan so'rash</span>
-            </button>
+
+            <div className="flex justify-center">
+              <button
+                type="button"
+                onClick={onOpenTutor}
+                className="inline-flex min-h-[48px] items-center justify-center px-3 text-[15px] font-semibold text-[#1B4D3E] underline underline-offset-4 decoration-[#1B4D3E]/70 transition-colors hover:text-[#143B2F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E]"
+              >
+                Ustozdan so'rash
+              </button>
+            </div>
           </div>
         </aside>
       </div>

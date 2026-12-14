@@ -3,7 +3,6 @@ import {
   ArrowRight,
   CheckCircle2,
   CheckSquare,
-  MessageSquare,
   XCircle,
 } from 'lucide-react';
 import type {
@@ -36,33 +35,35 @@ export function TestView({
 
   if (!topic || topic.questions.length === 0) {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl border border-[#E6E4DD] bg-white p-8 text-center">
+      <div className="mx-auto max-w-lg space-y-4 py-8 text-center">
         <CheckSquare
-          className="mx-auto mb-4 h-8 w-8 text-[#585E5A]"
+          className="mx-auto h-8 w-8 text-[#585E5A]"
           strokeWidth={1.75}
           aria-hidden="true"
         />
-        <h1 className="text-xl font-bold text-[#1C1F1D]">
+        <h1 className="text-[26px] font-bold leading-[1.25] tracking-[-0.02em] text-[#1C1F1D]">
           Test uchun mavzu kerak
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-[#585E5A]">
+        <p className="text-[15px] leading-[1.6] text-[#585E5A]">
           10 ta savoldan iborat testni boshlash uchun avval ma'ruza yuklang yoki namuna mavzuni tanlang.
         </p>
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+        <div className="space-y-2 pt-2">
           <button
             type="button"
             onClick={onLoadSample}
-            className="inline-flex min-h-[48px] items-center justify-center rounded-xl bg-[#1B4D3E] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#143B2F]"
+            className="inline-flex min-h-[48px] w-full items-center justify-center rounded-xl bg-[#1B4D3E] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[#143B2F]"
           >
             Namuna mavzu
           </button>
-          <button
-            type="button"
-            onClick={onGoHome}
-            className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#E6E4DD] bg-[#FAF9F6] px-5 py-3 text-sm font-semibold text-[#1C1F1D] transition-colors hover:bg-[#F3F2EE]"
-          >
-            Bosh sahifaga o'tish
-          </button>
+          <div>
+            <button
+              type="button"
+              onClick={onGoHome}
+              className="inline-flex min-h-[48px] items-center justify-center px-3 text-[15px] font-semibold text-[#1B4D3E] underline underline-offset-4 decoration-[#1B4D3E]/70 hover:text-[#143B2F]"
+            >
+              Bosh sahifaga o'tish
+            </button>
+          </div>
         </div>
       </div>
     );
@@ -116,10 +117,10 @@ export function TestView({
   };
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
-      <header className="space-y-3">
-        <div className="flex items-center justify-between gap-4 text-sm">
-          <span className="font-semibold text-[#585E5A] truncate">
+    <div className="mx-auto max-w-2xl space-y-5">
+      <header className="space-y-2.5">
+        <div className="flex items-center justify-between gap-4 text-[13px]">
+          <span className="truncate font-semibold text-[#585E5A]">
             {currentQuestion.subtopic}
           </span>
           <span className="shrink-0 font-bold text-[#1B4D3E] tabular-nums">
@@ -142,18 +143,18 @@ export function TestView({
         </div>
       </header>
 
-      <section className="space-y-5 rounded-2xl border border-[#E6E4DD] bg-white p-4 sm:p-6">
-        <h1 className="text-lg font-bold leading-snug text-[#1C1F1D] sm:text-xl">
+      <section className="space-y-3.5">
+        <h1 className="text-[20px] font-bold leading-[1.3] tracking-[-0.015em] text-[#1C1F1D] sm:text-[26px]">
           {currentQuestion.question}
         </h1>
 
-        <div className="space-y-3" role="radiogroup" aria-label="Javob variantlari">
+        <div className="space-y-2.5" role="radiogroup" aria-label="Javob variantlari">
           {currentQuestion.options.map((option, idx) => {
             const isSelected = selectedOption === idx;
             const isOptionCorrect = idx === currentQuestion.correctIndex;
 
             let optionStyle =
-              'border-[#E6E4DD] bg-[#FAF9F6] text-[#1C1F1D] hover:border-[#1B4D3E] hover:bg-[#EAF1EE]/50';
+              'border-[#DDDAD0] bg-white text-[#1C1F1D] hover:border-[#1B4D3E] hover:bg-[#EAF1EE]/40';
             if (hasAnswered) {
               if (isOptionCorrect) {
                 optionStyle =
@@ -163,7 +164,7 @@ export function TestView({
                   'border-[#FECDCA] bg-[#FEF3F2] text-[#B42318]';
               } else {
                 optionStyle =
-                  'border-[#E6E4DD] bg-white text-[#787E7A] opacity-75';
+                  'border-[#E6E4DD] bg-white/70 text-[#787E7A] opacity-75';
               }
             }
 
@@ -175,9 +176,9 @@ export function TestView({
                 aria-checked={isSelected}
                 disabled={hasAnswered}
                 onClick={() => handleSelectOption(idx)}
-                className={`flex min-h-[52px] w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-sm leading-snug transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E] sm:text-base ${optionStyle}`}
+                className={`flex min-h-[48px] w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left text-[15px] leading-snug transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E] ${optionStyle}`}
               >
-                <span className="flex items-start gap-3">
+                <span className="flex items-start gap-2.5">
                   <span className="mt-0.5 shrink-0 font-bold text-[#585E5A] tabular-nums">
                     {OPTION_LETTERS[idx] ?? idx + 1}.
                   </span>
@@ -207,13 +208,13 @@ export function TestView({
           <div
             role="status"
             aria-live="polite"
-            className={`space-y-2 rounded-xl border p-4 text-sm ${
+            className={`space-y-1 border-y px-3 py-3 text-[14px] ${
               isCorrect
-                ? 'border-[#C5D8D0] bg-[#EAF1EE] text-[#1C1F1D]'
+                ? 'border-[#C5D8D0] bg-[#EAF1EE]/60 text-[#1C1F1D]'
                 : 'border-[#FECDCA] bg-[#FEF3F2] text-[#1C1F1D]'
             }`}
           >
-            <div className="flex items-center gap-2 font-bold">
+            <div className="flex items-center gap-2 text-sm font-bold">
               {isCorrect ? (
                 <>
                   <CheckCircle2
@@ -234,19 +235,19 @@ export function TestView({
                 </>
               )}
             </div>
-            <p className="leading-relaxed text-[#1C1F1D]">
+            <p className="leading-[1.5] text-[#2C312E]">
               {currentQuestion.explanation}
             </p>
           </div>
         )}
       </section>
 
-      <div className="flex flex-col gap-3 sm:flex-row">
+      <div className="space-y-1.5 pt-1">
         <button
           type="button"
           onClick={handleNext}
           disabled={!hasAnswered}
-          className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#1B4D3E] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[#143B2F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E] disabled:cursor-not-allowed disabled:bg-[#D5D8D6] disabled:text-[#585E5A]"
+          className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#1B4D3E] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-[#143B2F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1B4D3E] disabled:cursor-not-allowed disabled:bg-[#D5D8D6] disabled:text-[#585E5A]"
         >
           <span>
             {safeIndex + 1 >= totalCount ? "Natijani ko'rish" : 'Keyingi savol'}
@@ -254,14 +255,15 @@ export function TestView({
           <ArrowRight className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
         </button>
 
-        <button
-          type="button"
-          onClick={onOpenTutor}
-          className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-[#E6E4DD] bg-white px-5 py-3 text-sm font-semibold text-[#1C1F1D] transition-colors hover:bg-[#F3F2EE] focus-visible:outline-2 focus-visible:outline-[#1B4D3E]"
-        >
-          <MessageSquare className="h-4 w-4 text-[#1B4D3E]" strokeWidth={1.75} aria-hidden="true" />
-          <span>Ustozdan so'rash</span>
-        </button>
+        <div className="flex justify-center">
+          <button
+            type="button"
+            onClick={onOpenTutor}
+            className="inline-flex min-h-[48px] items-center justify-center px-3 text-[15px] font-semibold text-[#1B4D3E] underline underline-offset-4 decoration-[#1B4D3E]/70 transition-colors hover:text-[#143B2F] focus-visible:outline-2 focus-visible:outline-[#1B4D3E]"
+          >
+            Ustozdan so'rash
+          </button>
+        </div>
       </div>
     </div>
   );

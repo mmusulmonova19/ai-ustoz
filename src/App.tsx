@@ -268,17 +268,11 @@ export default function App() {
     <div className="flex min-h-dvh flex-col bg-[#FAF9F6] text-[#1C1F1D]">
       <TopBar
         activeTab={activeTab}
-        hasTopic={Boolean(activeTopic)}
         isOffline={isOffline}
         onSelectTab={setActiveTab}
-        onOpenTutor={() => {
-          setTutorError(null);
-          setTutorOpen(true);
-        }}
-        onLoadSample={handleLoadSample}
       />
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-24 sm:px-6 md:py-10 lg:px-8">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 pt-6 pb-24 sm:px-6 md:py-8 lg:px-8">
         {activeTab === 'home' && (
           <HomeView
             recentTopics={recentTopics}
